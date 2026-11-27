@@ -128,53 +128,57 @@ export default function ServicesPage() {
                   </Link>
                 </div>
 
-                <div className="self-start overflow-hidden rounded-xl border border-border bg-card">
-                  {s.proof.image && (
-                    <Image
-                      src={s.proof.image.src}
-                      alt={s.proof.image.alt}
-                      width={s.proof.image.width}
-                      height={s.proof.image.height}
-                      sizes="(min-width: 768px) 410px, calc(100vw - 42px)"
-                      className="h-auto w-full border-b border-border"
-                    />
-                  )}
-                  <div className="p-5">
-                    <div className="mb-2 font-mono text-xs tracking-[0.1em] text-subtle uppercase">{s.proof.kicker}</div>
-                    <h3 className="text-base font-semibold">{s.proof.title}</h3>
-                    <dl className="mt-3 space-y-3 text-sm">
-                      <div>
-                        <dt className="font-medium">Problem</dt>
-                        <dd className="mt-0.5 text-muted-foreground">{s.proof.problem}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-medium">Result</dt>
-                        <dd className="mt-0.5 text-muted-foreground">{s.proof.result}</dd>
-                      </div>
-                    </dl>
-                    {s.proof.image?.note && <p className="mt-2 text-xs text-subtle">{s.proof.image.note}</p>}
-                    {s.proof.href && (
-                      <div className="mt-3 flex flex-wrap gap-x-6">
-                        <a
-                          href={s.proof.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
+                <div className="flex flex-col gap-5 self-start">
+                  {s.proofs.map((proof) => (
+                  <div key={proof.title} className="overflow-hidden rounded-xl border border-border bg-card">
+                    {proof.image && (
+                      <Image
+                        src={proof.image.src}
+                        alt={proof.image.alt}
+                        width={proof.image.width}
+                        height={proof.image.height}
+                        sizes="(min-width: 768px) 410px, calc(100vw - 42px)"
+                        className="h-auto w-full border-b border-border"
+                      />
+                    )}
+                    <div className="p-5">
+                      <div className="mb-2 font-mono text-xs tracking-[0.1em] text-subtle uppercase">{proof.kicker}</div>
+                      <h3 className="text-base font-semibold">{proof.title}</h3>
+                      <dl className="mt-3 space-y-3 text-sm">
+                        <div>
+                          <dt className="font-medium">Problem</dt>
+                          <dd className="mt-0.5 text-muted-foreground">{proof.problem}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-medium">Result</dt>
+                          <dd className="mt-0.5 text-muted-foreground">{proof.result}</dd>
+                        </div>
+                      </dl>
+                      {proof.image?.note && <p className="mt-2 text-xs text-subtle">{proof.image.note}</p>}
+                      {proof.href && (
+                        <div className="mt-3 flex flex-wrap gap-x-6">
+                          <a
+                            href={proof.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
+                          >
+                            {proof.hrefLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
+                      {proof.caseStudyHref && (
+                        <Link
+                          href={proof.caseStudyHref}
+                          className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
                         >
-                          {s.proof.hrefLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      </div>
-                    )}
-                    {s.proof.caseStudyHref && (
-                      <Link
-                        href={s.proof.caseStudyHref}
-                        className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
-                      >
-                        Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    )}
-                    <StoreBadges appStoreUrl={s.proof.appStoreHref} playStoreUrl={s.proof.playStoreHref} className="mt-3" />
+                          Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      )}
+                      <StoreBadges appStoreUrl={proof.appStoreHref} playStoreUrl={proof.playStoreHref} className="mt-3" />
+                    </div>
                   </div>
+                  ))}
                 </div>
               </article>
             </FadeIn>

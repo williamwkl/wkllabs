@@ -20,7 +20,8 @@ export interface Service {
   name: string
   summary: string
   bullets: string[]
-  proof: ServiceProof
+  /** Shown in order beside the service; the first is the lead example. */
+  proofs: ServiceProof[]
 }
 
 export const services: Service[] = [
@@ -30,23 +31,25 @@ export const services: Service[] = [
     name: "Web and mobile applications",
     summary: "Apps that give your customers and team one reliable place to work, on the web and on their phones.",
     bullets: ["iOS, Android, and web", "App Store and Google Play publishing", "Customer accounts and admin dashboards", "Development, launch, and maintenance"],
-    proof: {
-      kicker: "Our product",
-      title: "Nabbee",
-      problem: "Service businesses lose time and money to back-and-forth booking and no-shows.",
-      result: "A live booking product with deposits, a web dashboard, and iOS and Android apps.",
-      image: {
-        src: "/products/nabbee.webp",
-        alt: "Nabbee homepage with the headline Your business, fully booked",
-        width: 1120,
-        height: 700,
+    proofs: [
+      {
+        kicker: "Our product",
+        title: "Nabbee",
+        problem: "Service businesses lose time and money to back-and-forth booking and no-shows.",
+        result: "A live booking product with deposits, a web dashboard, and iOS and Android apps.",
+        image: {
+          src: "/products/nabbee.webp",
+          alt: "Nabbee homepage with the headline Your business, fully booked",
+          width: 1120,
+          height: 700,
+        },
+        href: "https://nabbee.app",
+        hrefLabel: "nabbee.app",
+        appStoreHref: nabbeeApp.appStoreUrl,
+        playStoreHref: nabbeeApp.playStoreUrl,
+        caseStudyHref: "/case-studies/nabbee",
       },
-      href: "https://nabbee.app",
-      hrefLabel: "nabbee.app",
-      appStoreHref: nabbeeApp.appStoreUrl,
-      playStoreHref: nabbeeApp.playStoreUrl,
-      caseStudyHref: "/case-studies/nabbee",
-    },
+    ],
   },
   {
     slug: "websites",
@@ -54,20 +57,36 @@ export const services: Service[] = [
     name: "Websites",
     summary: "Fast, professional websites and online platforms, from company sites to full marketplaces.",
     bullets: ["Mobile-first design", "Search-optimized pages", "Accounts, listings, and databases where required"],
-    proof: {
-      kicker: "Our product",
-      title: "Spell Collector",
-      problem: "Trading card collectors need one trusted place to buy from real shops and track what they own.",
-      result: "A live marketplace built with Next.js, TypeScript, and PostgreSQL, with listings from real shops.",
-      image: {
-        src: "/products/spellcollector.webp",
-        alt: "Spell Collector marketplace homepage with the headline Where collectors buy and sell",
-        width: 1120,
-        height: 700,
+    proofs: [
+      {
+        kicker: "Client project",
+        title: "Gama Studios",
+        problem: "A film and photo studio in Makati needed crews to see which of its three stages were free before getting in touch.",
+        result: "A studio rental website with rates, a gallery, and a live availability calendar for each stage.",
+        image: {
+          src: "/clients/gamastudios.webp",
+          alt: "Gama Studios homepage with the headline Rent a film studio in Makati, by the day",
+          width: 1120,
+          height: 700,
+        },
+        href: "https://gamastudiosmanila.com",
+        hrefLabel: "gamastudiosmanila.com",
       },
-      href: "https://spellcollector.com",
-      hrefLabel: "spellcollector.com",
-    },
+      {
+        kicker: "Our product",
+        title: "Spell Collector",
+        problem: "Trading card collectors need one trusted place to buy from real shops and track what they own.",
+        result: "A live marketplace built with Next.js, TypeScript, and PostgreSQL, with listings from real shops.",
+        image: {
+          src: "/products/spellcollector.webp",
+          alt: "Spell Collector marketplace homepage with the headline Where collectors buy and sell",
+          width: 1120,
+          height: 700,
+        },
+        href: "https://spellcollector.com",
+        hrefLabel: "spellcollector.com",
+      },
+    ],
   },
   {
     slug: "spreadsheet-workflow-automation",
@@ -75,12 +94,14 @@ export const services: Service[] = [
     name: "Google Apps Script & Automation",
     summary: "Replace repetitive spreadsheet work with scripts that run on a schedule or on demand.",
     bullets: ["Scheduled imports and auto-filled reports", "Emails, PDFs, and sheet-to-sheet sync", "Deployed in your own account"],
-    proof: {
-      kicker: "Client project",
-      title: "Dispatch and audit workbooks",
-      problem: "A facilities services company had to sort weekly work orders by state and check for overdue jobs.",
-      result: "Workbooks now sort work orders and flag overdue jobs. The client engaged us again for further automation.",
-    },
+    proofs: [
+      {
+        kicker: "Client project",
+        title: "Dispatch and audit workbooks",
+        problem: "A facilities services company had to sort weekly work orders by state and check for overdue jobs.",
+        result: "Workbooks now sort work orders and flag overdue jobs. The client engaged us again for further automation.",
+      },
+    ],
   },
   {
     slug: "automated-reporting-dashboards",
@@ -88,19 +109,21 @@ export const services: Service[] = [
     name: "Reporting Dashboards",
     summary: "Track key metrics in one Google Sheets or Excel dashboard that updates automatically.",
     bullets: ["Combines reports, analytics, and listing data", "Flags data discrepancies", "Includes documentation for your team"],
-    proof: {
-      kicker: "Client project",
-      title: "Property performance dashboard",
-      problem: "A real estate investment firm needed weekly figures consolidated from several sources.",
-      result: "The dashboard now imports property reports plus website and Google listing data on a schedule.",
-      image: {
-        src: "/samples/property-dashboard.png",
-        alt: "Property performance dashboard showing occupancy, leased percent, leads and delinquency",
-        width: 1220,
-        height: 1180,
-        note: "Shown with demonstration data",
+    proofs: [
+      {
+        kicker: "Client project",
+        title: "Property performance dashboard",
+        problem: "A real estate investment firm needed weekly figures consolidated from several sources.",
+        result: "The dashboard now imports property reports plus website and Google listing data on a schedule.",
+        image: {
+          src: "/samples/property-dashboard.png",
+          alt: "Property performance dashboard showing occupancy, leased percent, leads and delinquency",
+          width: 1220,
+          height: 1180,
+          note: "Shown with demonstration data",
+        },
       },
-    },
+    ],
   },
 ]
 
