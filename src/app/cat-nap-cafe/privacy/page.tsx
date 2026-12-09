@@ -4,8 +4,8 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cat Nap Café Privacy Policy | WKL Labs",
-  description: "How the Cat Nap Café game uses information.",
+  title: "Whisker Nap Privacy Policy | WKL Labs",
+  description: "How the Whisker Nap game uses information.",
   path: "/cat-nap-cafe/privacy",
 })
 
@@ -17,12 +17,12 @@ export default function CatNapPrivacyPage() {
         <p className="mb-3 font-mono text-xs tracking-[0.1em] text-subtle uppercase">
           Last updated: November 4, 2026
         </p>
-        <h1 className="text-3xl font-bold tracking-tight">Cat Nap Café Privacy Policy</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Whisker Nap Privacy Policy</h1>
 
         <div className="mt-8 space-y-8 text-muted-foreground [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_h2]:mb-2">
           <section>
             <h2>Who we are</h2>
-            <p>{"Cat Nap Café is made by WKL Labs LLC. This policy explains what information the game uses."}</p>
+            <p>{"Whisker Nap is made by WKL Labs LLC. This policy explains what information the game uses."}</p>
           </section>
           <section>
             <h2>No accounts</h2>

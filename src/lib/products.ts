@@ -51,12 +51,14 @@ export const products: Product[] = [
     id: "catnapcafe",
     index: "03",
     kicker: "iPhone game",
-    name: "Cat Nap Café",
+    name: "Whisker Nap",
     description:
       "A cozy logic puzzle where you find every sleepy cat a spot, then spend your coins decorating a café for them.",
-    hrefLabel: "Coming soon to the App Store",
+    href: "https://apps.apple.com/app/id6830429044",
+    hrefLabel: "Available on the App Store",
+    appStoreUrl: "https://apps.apple.com/app/id6830429044",
     accentClass: "text-accent-catnap",
     image: "/products/catnapcafe.webp",
-    imageAlt: "Three Cat Nap Café screens: a daily puzzle grid, a café full of sleeping cats, and the cat book",
+    imageAlt: "Three Whisker Nap screens: a daily puzzle grid, a café full of sleeping cats, and the cat book",
   },
 ]
