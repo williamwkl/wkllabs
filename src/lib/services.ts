@@ -65,7 +65,7 @@ export const services: Service[] = [
         result: "A studio rental website with rates, a gallery, and a live availability calendar for each stage.",
         image: {
           src: "/clients/gamastudios.webp",
-          alt: "Gama Studios homepage with the headline Rent a film studio in Makati, by the day",
+          alt: "Gama Studios homepage with the headline Built for production",
           width: 1120,
           height: 700,
         },
