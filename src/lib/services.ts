@@ -20,7 +20,7 @@ export interface Service {
   name: string
   summary: string
   bullets: string[]
-  /** Shown in order beside the service; the first is the lead example. */
+  /** The first sits beside the service; any others share a row below it. */
   proofs: ServiceProof[]
 }
 
@@ -71,6 +71,20 @@ export const services: Service[] = [
         },
         href: "https://gamastudiosmanila.com",
         hrefLabel: "gamastudiosmanila.com",
+      },
+      {
+        kicker: "Client project",
+        title: "ConCon's Attic",
+        problem: "A home seller in South San Francisco needed one place to show dozens of vintage items and what had already sold.",
+        result: "An online shop with categories, search, sorting, and a sold section.",
+        image: {
+          src: "/clients/conconsattic.webp",
+          alt: "ConCon's Attic shop homepage with the headline Vintage finds from Auntie ConCon's home",
+          width: 1120,
+          height: 700,
+        },
+        href: "https://conconsattic.com",
+        hrefLabel: "conconsattic.com",
       },
       {
         kicker: "Our product",

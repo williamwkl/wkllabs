@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import FadeIn from "@/components/FadeIn"
 import ReviewCard from "@/components/ReviewCard"
-import { reviews, services, upworkProfileUrl } from "@/lib/services"
+import { reviews, services, upworkProfileUrl, type ServiceProof } from "@/lib/services"
 import StoreBadges from "@/components/StoreBadges"
 import { guideForService } from "@/lib/guides"
 
@@ -54,6 +54,59 @@ const structuredData = {
 
 const primaryCta =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-mono text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+
+function ProofCard({ proof }: { proof: ServiceProof }) {
+  return (
+    <div className="self-start overflow-hidden rounded-xl border border-border bg-card">
+      {proof.image && (
+        <Image
+          src={proof.image.src}
+          alt={proof.image.alt}
+          width={proof.image.width}
+          height={proof.image.height}
+          sizes="(min-width: 768px) 410px, calc(100vw - 42px)"
+          className="h-auto w-full border-b border-border"
+        />
+      )}
+      <div className="p-5">
+        <div className="mb-2 font-mono text-xs tracking-[0.1em] text-subtle uppercase">{proof.kicker}</div>
+        <h3 className="text-base font-semibold">{proof.title}</h3>
+        <dl className="mt-3 space-y-3 text-sm">
+          <div>
+            <dt className="font-medium">Problem</dt>
+            <dd className="mt-0.5 text-muted-foreground">{proof.problem}</dd>
+          </div>
+          <div>
+            <dt className="font-medium">Result</dt>
+            <dd className="mt-0.5 text-muted-foreground">{proof.result}</dd>
+          </div>
+        </dl>
+        {proof.image?.note && <p className="mt-2 text-xs text-subtle">{proof.image.note}</p>}
+        {proof.href && (
+          <div className="mt-3 flex flex-wrap gap-x-6">
+            <a
+              href={proof.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
+            >
+              {proof.hrefLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+        {proof.caseStudyHref && (
+          <Link
+            href={proof.caseStudyHref}
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
+          >
+            Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        )}
+        <StoreBadges appStoreUrl={proof.appStoreHref} playStoreUrl={proof.playStoreHref} className="mt-3" />
+      </div>
+    </div>
+  )
+}
 
 export default function ServicesPage() {
   return (
@@ -128,58 +181,15 @@ export default function ServicesPage() {
                   </Link>
                 </div>
 
-                <div className="flex flex-col gap-5 self-start">
-                  {s.proofs.map((proof) => (
-                  <div key={proof.title} className="overflow-hidden rounded-xl border border-border bg-card">
-                    {proof.image && (
-                      <Image
-                        src={proof.image.src}
-                        alt={proof.image.alt}
-                        width={proof.image.width}
-                        height={proof.image.height}
-                        sizes="(min-width: 768px) 410px, calc(100vw - 42px)"
-                        className="h-auto w-full border-b border-border"
-                      />
-                    )}
-                    <div className="p-5">
-                      <div className="mb-2 font-mono text-xs tracking-[0.1em] text-subtle uppercase">{proof.kicker}</div>
-                      <h3 className="text-base font-semibold">{proof.title}</h3>
-                      <dl className="mt-3 space-y-3 text-sm">
-                        <div>
-                          <dt className="font-medium">Problem</dt>
-                          <dd className="mt-0.5 text-muted-foreground">{proof.problem}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-medium">Result</dt>
-                          <dd className="mt-0.5 text-muted-foreground">{proof.result}</dd>
-                        </div>
-                      </dl>
-                      {proof.image?.note && <p className="mt-2 text-xs text-subtle">{proof.image.note}</p>}
-                      {proof.href && (
-                        <div className="mt-3 flex flex-wrap gap-x-6">
-                          <a
-                            href={proof.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
-                          >
-                            {proof.hrefLabel} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                          </a>
-                        </div>
-                      )}
-                      {proof.caseStudyHref && (
-                        <Link
-                          href={proof.caseStudyHref}
-                          className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-mono text-sm transition-colors hover:text-muted-foreground"
-                        >
-                          Read the case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      )}
-                      <StoreBadges appStoreUrl={proof.appStoreHref} playStoreUrl={proof.playStoreHref} className="mt-3" />
-                    </div>
+                <ProofCard proof={s.proofs[0]} />
+
+                {s.proofs.length > 1 && (
+                  <div className="grid gap-8 md:col-span-2 md:grid-cols-2 md:gap-12">
+                    {s.proofs.slice(1).map((proof) => (
+                      <ProofCard key={proof.title} proof={proof} />
+                    ))}
                   </div>
-                  ))}
-                </div>
+                )}
               </article>
             </FadeIn>
           ))}
